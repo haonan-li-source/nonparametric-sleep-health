@@ -1,0 +1,4 @@
+﻿Comparison,Median stress,z,Holm p-value,Rank direction
+Short sleep vs. Recommended sleep,7.0 vs. 5.0,8.69,<0.001,Short sleep higher
+Short sleep vs. Long sleep,7.0 vs. 3.0,15.50,<0.001,Short sleep higher
+Recommended sleep vs. Long sleep,5.0 vs. 3.0,8.47,<0.001,Recommended sleep higher

@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{verbatim}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  citecolor=blue!55!black
+}
+
+\title{\textbf{A Nonparametric Analysis of Sleep, Stress, and Lifestyle Health Indicators}}
+\author{Zhuofan Zhan \& Haonan Li \\ DATA 460 Midterm II Project}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This project looks at whether sleep duration and sleep disorder status are related to stress in a public sleep-health dataset. The data contain 374 records with sleep duration, sleep quality, physical activity, stress level, BMI category, blood pressure, heart rate, daily steps, and sleep disorder diagnosis. Since several variables are ordinal or rounded and have many repeated values, the analysis uses nonparametric methods instead of normal-theory tests. The main finding is that shorter sleep and diagnosed sleep disorders are strongly associated with higher stress. This is an observational dataset, so the results should be read as association rather than causation.
+\end{abstract}
+
+\section{Introduction}
+
+Sleep is closely connected to daily functioning, stress, physical activity, and general health. The main question we study is:
+
+\begin{quote}
+\emph{Are sleep duration and sleep disorder status associated with stress and lifestyle health indicators in a public sleep-health dataset?}
+\end{quote}
+
+The dataset used in this project is the public \textit{Sleep Health and Lifestyle} dataset, available at:
+\[
+\href{https://github.com/Muhanad-husn/Sleep-Health-and-Lifestyle/blob/main/data.csv}{\texttt{https://github.com/Muhanad-husn/Sleep-Health-and-Lifestyle/blob/main/data.csv}}.
+\]
+It contains 374 observations from adults aged 27 to 59. The variables include gender, age, occupation, sleep duration, quality of sleep, physical activity level, stress level, BMI category, blood pressure, heart rate, daily steps, and sleep disorder classification.
+
+This dataset is well suited for nonparametric analysis. Several variables are ordered scores rather than truly continuous measurements, many values are tied, and stress and sleep categories are not expected to follow normal distributions. The goal is therefore not to force a normal model, but to compare ranks, medians, and monotone relationships in a way that matches the data.
+
+\section{Exploratory Data Analysis}
+
+The cleaned dataset contains 374 complete observations: 185 female and 189 male participants. The median sleep duration is 7.2 hours, the median stress level is 5, and the median quality-of-sleep score is 7. The sleep-disorder variable has three groups: no diagnosed sleep disorder (219), insomnia (77), and sleep apnea (78). Sleep duration was categorized as short sleep, recommended sleep, and long sleep:
+\[
+\text{Short: } <7\text{h}, \quad \text{Recommended: } [7,8)\text{h}, \quad \text{Long: } \ge 8\text{h}.
+\]
+
+\begin{table}[H]
+\centering
+\caption{Descriptive statistics for numeric variables.}
+\input{tables/descriptive_table.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/eda_histograms.png}
+\caption{Distribution check for key lifestyle variables. The visible discreteness, skew, and repeated values are the main reason for using rank-based and distribution-free methods rather than normal-theory tests.}
+\end{figure}
+
+The histograms show that several variables are discrete or highly concentrated at common values. Stress level has only 6 distinct observed values, and all 374 stress observations are part of tied values. Sleep duration has 27 distinct values, with the largest tie containing 36 observations. Physical activity and daily steps also have many repeated profile-like values. For the rank tests, tied observations were handled using midranks, and the Wilcoxon and Kruskal-Wallis standard errors/statistics were tie-corrected.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/kde_sleep_duration.png}
+\caption{Kernel density estimate of sleep duration using a Gaussian kernel. Sleep duration is treated as a rounded continuous measurement, so the KDE is used only as a descriptive view of its marginal distribution.}
+\end{figure}
+
+\section{Methodology}
+
+\subsection{One-sample location: sign test}
+
+To test whether typical sleep duration differs from a seven-hour benchmark, the sign test was used:
+\[
+H_0: \text{median sleep duration} = 7
+\]
+\[
+H_A: \text{median sleep duration} \ne 7.
+\]
+The test statistic is the smaller of the number of observations above and below 7 hours, after excluding ties. Under the null hypothesis, the number above 7 follows a binomial distribution with probability 0.5.
+
+\subsection{Two-sample comparison: Wilcoxon rank-sum / Mann-Whitney test}
+
+To compare stress levels between participants with and without a diagnosed sleep disorder:
+\[
+H_0: F_{\text{disorder}}(x) = F_{\text{none}}(x)
+\]
+\[
+H_A: F_{\text{disorder}}(x) \ne F_{\text{none}}(x).
+\]
+The Wilcoxon rank-sum test was used because stress level is ordinal and tied. The alternative is two-sided, but the result is interpreted with direction by comparing medians and rank sums. The Hodges-Lehmann estimator was computed as the median of all pairwise differences between the disorder and no-disorder groups, where a positive value means higher stress in the disorder group.
+
+\subsection{One-way layout: Kruskal-Wallis test}
+
+To compare stress levels across short, recommended, and long sleep-duration groups:
+\[
+H_0: \eta_{\text{short}} = \eta_{\text{recommended}} = \eta_{\text{long}}
+\]
+\[
+H_A: \text{at least one group differs}.
+\]
+The Kruskal-Wallis test compares average ranks across the three groups and uses a tie-corrected statistic. Because a significant Kruskal-Wallis result only says that at least one group differs, Dunn-style pairwise rank comparisons with Holm adjustment were also used as a post-hoc analysis.
+
+\subsection{Independence and monotone association}
+
+Two approaches were used for independence and association. First, Spearman rank correlation measured monotone relationships among sleep duration, stress, sleep quality, activity, daily steps, and heart rate. Second, Fisher's exact test evaluated the independence of high stress (stress level at least 7) and diagnosed sleep disorder:
+\[
+H_0: \text{high stress and sleep disorder status are independent}.
+\]
+
+\subsection{Nonparametric estimation and smoothing}
+
+Kernel density estimation was used only as a descriptive estimate of the marginal distribution of sleep duration, which is treated as a rounded continuous measurement. It was not applied to stress level because stress is ordinal and heavily tied. A Nadaraya-Watson kernel smoother was also used to display the relationship between physical activity level and stress:
+\[
+\hat m(x)=
+\frac{\sum_{i=1}^{n} K\left((x-X_i)/h\right)Y_i}
+{\sum_{i=1}^{n} K\left((x-X_i)/h\right)}.
+\]
+The smoother provides a nonparametric trend estimate without assuming a straight-line regression model. A Gaussian kernel and Silverman's rule of thumb, $h=1.06s n^{-1/5}$, were used to choose bandwidths. The resulting bandwidths were $h=0.258$ for the sleep-duration KDE and $h=6.752$ for the physical-activity Nadaraya-Watson smoother.
+
+\section{Results}
+
+\begin{table}[H]
+\centering
+\caption{Main nonparametric test results.}
+\resizebox{\textwidth}{!}{\input{tables/statistical_results.tex}}
+\end{table}
+
+\subsection{Sleep duration benchmark}
+
+The sign test rejected the two-sided null hypothesis that median sleep duration is exactly 7 hours. There were 219 observations above 7 hours and 155 below 7 hours, with a two-sided p-value of 0.0011. The formal conclusion is that the median differs from 7 hours; the sample median of 7.2 hours and the above/below counts suggest that the difference is slightly upward in this dataset.
+
+\subsection{Stress and sleep disorder status}
+
+The Wilcoxon rank-sum test found a significant stress difference between participants with and without a diagnosed sleep disorder ($p=0.0025$). The median stress level was 5 for participants without a diagnosed disorder and 7 for participants with insomnia or sleep apnea. The Hodges-Lehmann estimate was 1.0, with an approximate 95\% confidence interval of [0.0, 1.0] stress points. Because stress is a discrete 1--10 score with many ties, the interval lower endpoint falls on 0, but the rank test and group medians still point in the same direction: the disorder group has higher stress ranks.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/stress_by_disorder.png}
+\caption{Stress level by sleep disorder status. Participants with insomnia or sleep apnea tend to have higher stress scores than participants without a diagnosed sleep disorder.}
+\end{figure}
+
+\subsection{Stress across sleep-duration groups}
+
+The Kruskal-Wallis test showed a strong difference in stress levels across sleep-duration groups ($H=248.39$, $df=2$, $p<0.0001$). The group medians were 7 for short sleep, 5 for recommended sleep, and 3 for long sleep. In this dataset, shorter sleep is associated with higher stress.
+
+\begin{table}[H]
+\centering
+\caption{Post-hoc pairwise rank comparisons after Kruskal-Wallis. Holm-adjusted p-values are shown.}
+\resizebox{\textwidth}{!}{\input{tables/posthoc_sleep_table.tex}}
+\end{table}
+
+The post-hoc comparisons show that all three sleep-duration pairs differ after Holm adjustment: short sleep has higher stress ranks than recommended sleep, short sleep has higher stress ranks than long sleep, and recommended sleep has higher stress ranks than long sleep.
+
+\begin{table}[H]
+\centering
+\caption{Stress and sleep-quality medians by sleep-duration group.}
+\input{tables/sleep_group_table.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/stress_by_sleep_category.png}
+\caption{Stress level by sleep-duration category. Short sleepers show the highest median stress, while long sleepers show the lowest median stress.}
+\end{figure}
+
+\subsection{Rank correlations}
+
+\begin{table}[H]
+\centering
+\caption{Spearman rank correlations for selected pairs.}
+\input{tables/correlation_table.tex}
+\end{table}
+
+Sleep duration is strongly negatively associated with stress ($\rho=-0.811$) and strongly positively associated with quality of sleep ($\rho=0.887$). Heart rate is strongly positively associated with stress ($\rho=0.820$). Daily steps show a small but statistically significant positive association with stress, which is likely influenced by the structure of the dataset and should be interpreted cautiously. This small association may also reflect confounding by occupation, age, or health status, so it should not be read as evidence that more steps cause higher stress.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{../figures/spearman_heatmap.png}
+\caption{Spearman rank-correlation matrix. The strongest patterns are the negative sleep-duration/stress association and the positive sleep-duration/sleep-quality association.}
+\end{figure}
+
+\subsection{Exact test of independence}
+
+Fisher's exact test was applied to the $2 \times 2$ table of high stress and sleep disorder status. Among participants with a diagnosed sleep disorder, 84 had high stress and 71 did not. Among participants without a diagnosed sleep disorder, 36 had high stress and 183 did not. The Fisher exact p-value was less than 0.0001, and the odds ratio was 6.01. This gives strong evidence that high stress and diagnosed sleep disorder status are not independent in this dataset.
+
+\subsection{Smoothing}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/nw_activity_stress.png}
+\caption{Nadaraya-Watson kernel smoother for physical activity level and stress. The relationship is not strongly monotone; the smoother suggests a weak nonlinear pattern with lower stress in the middle activity bands and a rise in the highest band.}
+\end{figure}
+
+The smoother provides a useful contrast with the strong sleep-duration results. Although activity is an important health behavior, this dataset does not show a clear monotone association between physical activity level and stress. A weak nonlinear pattern may be present, but it is much less consistent than the sleep-duration pattern.
+
+\section{Conclusion}
+
+The nonparametric evidence points to a clear practical pattern: sleep is strongly related to stress in this dataset. Participants with short sleep durations report higher stress, and those with diagnosed insomnia or sleep apnea have higher stress scores than those without a diagnosed sleep disorder. Sleep duration is also strongly associated with sleep quality. These conclusions are more appropriate than a simple normal-theory comparison because the analysis uses signs, midranks, tie corrections, exact tests, and kernel smoothing.
+
+For a non-expert audience, the result can be summarized as follows: in this dataset, people who sleep less or have a sleep disorder tend to report more stress. The analysis does not prove that sleep problems cause stress, because the data are observational and may contain repeated profile-like observations. Still, the pattern is strong enough that sleep and stress should be studied together in future health and lifestyle research.
+
+\section*{Technical Appendix}
+
+All analysis was performed in Python using the repository's analysis script:
+\[
+\texttt{analysis.py}.
+\]
+The script reads the raw CSV file, cleans categorical labels, creates sleep-duration and high-stress indicators, computes all nonparametric statistics, writes output tables, and generates all figures used in this report. The cleaned dataset is saved as:
+\[
+\texttt{results/cleaned\_sleep\_health\_lifestyle.csv}.
+\]
+\subsection*{Complete Python code}
+
+The full code used to clean the data, compute the tests, write output tables, and generate figures is included below.
+
+{\tiny
+\verbatiminput{../analysis.py}
+}
+
+\end{document}

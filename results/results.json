@@ -1,0 +1,205 @@
+{
+  "source_url": "https://github.com/Muhanad-husn/Sleep-Health-and-Lifestyle/blob/main/data.csv",
+  "summary": {
+    "n": 374,
+    "age_min": 27,
+    "age_max": 59,
+    "female_n": 185,
+    "male_n": 189,
+    "sleep_median": 7.2,
+    "stress_median": 5.0,
+    "quality_median": 7.0
+  },
+  "sign_test": {
+    "n_non_ties": 374,
+    "positive": 219,
+    "negative": 155,
+    "test_statistic": 155,
+    "p_value": 0.0010957953739646445,
+    "sample_median": 7.2,
+    "null_median": 7.0
+  },
+  "mann_whitney": {
+    "n_x": 219,
+    "n_y": 155,
+    "u_y": 20044.0,
+    "z": 3.0278887771222704,
+    "p_value": 0.0024626870880722763,
+    "median_x": 5.0,
+    "median_y": 7.0,
+    "hodges_lehmann_y_minus_x": 1.0,
+    "hl_ci_low": 0.0,
+    "hl_ci_high": 1.0,
+    "hl_ci_level": 0.95,
+    "u_variance_tie_corrected": 1029013.8087805193
+  },
+  "kruskal_wallis": {
+    "groups": [
+      "Short (<7h)",
+      "Recommended (7-8h)",
+      "Long (>8h)"
+    ],
+    "n_by_group": {
+      "Short (<7h)": 155,
+      "Recommended (7-8h)": 148,
+      "Long (>8h)": 71
+    },
+    "rank_sums": {
+      "Short (<7h)": 42548.0,
+      "Recommended (7-8h)": 24880.0,
+      "Long (>8h)": 2697.0
+    },
+    "h": 248.3885771281584,
+    "df": 2,
+    "p_value": 1.1563939016703843e-54,
+    "medians": {
+      "Short (<7h)": 7.0,
+      "Recommended (7-8h)": 5.0,
+      "Long (>8h)": 3.0
+    },
+    "tie_correction": 0.970052787773652
+  },
+  "posthoc_sleep_groups": {
+    "method": "Dunn pairwise rank comparisons with Holm adjustment",
+    "tie_correction": 0.970052787773652,
+    "comparisons": [
+      {
+        "group_1": "Short (<7h)",
+        "group_2": "Recommended (7-8h)",
+        "n_1": 155,
+        "n_2": 148,
+        "median_1": 7.0,
+        "median_2": 5.0,
+        "mean_rank_1": 274.5032258064516,
+        "mean_rank_2": 168.1081081081081,
+        "z": 8.69437956287803,
+        "p_value": 3.487300834275471e-18,
+        "holm_p_value": 6.974601668550942e-18
+      },
+      {
+        "group_1": "Short (<7h)",
+        "group_2": "Long (>8h)",
+        "n_1": 155,
+        "n_2": 71,
+        "median_1": 7.0,
+        "median_2": 3.0,
+        "mean_rank_1": 274.5032258064516,
+        "mean_rank_2": 37.985915492957744,
+        "z": 15.500483295652874,
+        "p_value": 3.442925816194589e-54,
+        "holm_p_value": 1.0328777448583767e-53
+      },
+      {
+        "group_1": "Recommended (7-8h)",
+        "group_2": "Long (>8h)",
+        "n_1": 148,
+        "n_2": 71,
+        "median_1": 5.0,
+        "median_2": 3.0,
+        "mean_rank_1": 168.1081081081081,
+        "mean_rank_2": 37.985915492957744,
+        "z": 8.465075800859694,
+        "p_value": 2.5598615027423507e-17,
+        "holm_p_value": 2.5598615027423507e-17
+      }
+    ]
+  },
+  "spearman": {
+    "Sleep duration vs. stress": {
+      "n": 374,
+      "rho": -0.8106325605674042,
+      "z_approx": -15.655915185578284,
+      "p_value": 3.0272685961216208e-55
+    },
+    "Sleep duration vs. quality": {
+      "n": 374,
+      "rho": 0.8873983708883761,
+      "z_approx": 17.138509241134226,
+      "p_value": 7.658922773080481e-66
+    },
+    "Physical activity vs. stress": {
+      "n": 374,
+      "rho": -0.017497429742025585,
+      "z_approx": -0.3379314986003322,
+      "p_value": 0.735414810007704
+    },
+    "Daily steps vs. stress": {
+      "n": 374,
+      "rho": 0.17174383565097648,
+      "z_approx": 3.3169244061890963,
+      "p_value": 0.0009101423835543999
+    },
+    "Heart rate vs. stress": {
+      "n": 374,
+      "rho": 0.8202966147022066,
+      "z_approx": 15.84255907239354,
+      "p_value": 1.582474237442871e-56
+    }
+  },
+  "fisher_exact": {
+    "table": [
+      [
+        84,
+        71
+      ],
+      [
+        36,
+        183
+      ]
+    ],
+    "p_value": 1.5107935816065693e-14,
+    "odds_ratio": 6.014084507042254
+  },
+  "figures": {
+    "eda_histograms": "figures/eda_histograms.png",
+    "stress_by_sleep_category": "figures/stress_by_sleep_category.png",
+    "stress_by_disorder": "figures/stress_by_disorder.png",
+    "kde_sleep_duration": "figures/kde_sleep_duration.png",
+    "nw_activity_stress": "figures/nw_activity_stress.png",
+    "spearman_heatmap": "figures/spearman_heatmap.png"
+  },
+  "bandwidths": {
+    "rule": "Silverman's rule of thumb: h = 1.06 * sample standard deviation * n^(-1/5)",
+    "kde_sleep_duration": 0.2579035296398373,
+    "nw_activity_stress": 6.752079860674327
+  },
+  "tie_summary": {
+    "Stress Level": {
+      "distinct_values": 6,
+      "observations_in_tied_values": 374,
+      "largest_tie_count": 71
+    },
+    "Sleep Duration": {
+      "distinct_values": 27,
+      "observations_in_tied_values": 374,
+      "largest_tie_count": 36
+    },
+    "Physical Activity Level": {
+      "distinct_values": 16,
+      "observations_in_tied_values": 373,
+      "largest_tie_count": 70
+    },
+    "Daily Steps": {
+      "distinct_values": 20,
+      "observations_in_tied_values": 373,
+      "largest_tie_count": 101
+    }
+  },
+  "category_counts": {
+    "sleep_category": {
+      "Short (<7h)": 155,
+      "Recommended (7-8h)": 148,
+      "Long (>8h)": 71
+    },
+    "sleep_disorder": {
+      "No diagnosed disorder": 219,
+      "Sleep Apnea": 78,
+      "Insomnia": 77
+    },
+    "bmi": {
+      "Normal": 216,
+      "Overweight": 148,
+      "Obese": 10
+    }
+  }
+}

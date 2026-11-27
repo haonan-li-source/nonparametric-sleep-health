@@ -1,0 +1,54 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+# 睡眠、压力与生活方式的非参数分析
+
+该两人课程项目使用分布无关方法分析睡眠时长、压力、身体活动、睡眠障碍及相关生活方式变量。项目结合正式检验、效应估计、校正后的事后比较、秩相关、核密度估计和非参数平滑。
+
+![不同睡眠时长组的压力水平](figures/stress_by_sleep_category.png)
+
+## 数据与方法
+
+样本包含 374 条观测，其中女性 185 人、男性 189 人。
+
+- 中位数假设的精确双侧符号检验。
+- Mann-Whitney 检验与 Hodges-Lehmann 位置差估计。
+- Kruskal-Wallis 检验及 Holm 校正的 Dunn 比较。
+- Spearman 秩相关。
+- 分类变量关联的 Fisher 精确检验。
+- Gaussian 核密度估计。
+- Nadaraya-Watson 平滑。
+
+结果显示，在该观察性样本中，较短睡眠和已诊断睡眠障碍与更高压力相关；项目不把这些关联解释为因果关系。
+
+## 项目材料
+
+```text
+analysis.py    可复现分析脚本
+figures/       主要图表
+results/       JSON 与 CSV 结果
+report/        17 页报告及 LaTeX 源文件
+presentation/  最终演示
+data/          数据获取和许可说明
+```
+
+## 复现
+
+1. 按 [`data/README.md`](data/README.md) 获取源 CSV。
+2. 保存为 `data/raw/sleep_health_lifestyle.csv`。
+3. 运行：
+
+```bash
+python -m pip install -r requirements.txt
+python analysis.py
+```
+
+脚本使用仓库相对路径重新生成清洗后的分析表、结果文件和图表。
+
+## 团队署名
+
+报告由 Zhuofan Zhan 与 Haonan Li 共同署名。课程材料没有双方确认的逐项分工记录，因此仓库将其呈现为团队项目，不把全部分析归于单一作者。
+
+## 数据范围
+
+源数据由第三方托管，复用许可不明确，因此仓库仅提供获取说明，不重新分发原始 CSV。
+

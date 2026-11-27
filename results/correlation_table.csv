@@ -1,0 +1,6 @@
+﻿Pair,Spearman rho,z approx.,p-value
+Sleep duration vs. stress,-0.811,-15.66,<0.001
+Sleep duration vs. quality,0.887,17.14,<0.001
+Physical activity vs. stress,-0.017,-0.34,0.7354
+Daily steps vs. stress,0.172,3.32,<0.001
+Heart rate vs. stress,0.820,15.84,<0.001
