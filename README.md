@@ -4,7 +4,7 @@
 
 This two-person course project uses distribution-free methods to examine sleep duration, stress, physical activity, sleep disorders, and related lifestyle measures. It combines formal tests with effect estimates, adjusted post-hoc comparisons, rank correlations, kernel density estimation, and nonparametric smoothing.
 
-![Stress level by sleep-duration category](figures/stress_by_sleep_category.png)
+![Stress level by sleep-disorder category](figures/stress_by_disorder.png)
 
 ## Data and methods
 
@@ -17,6 +17,14 @@ The analysis contains 374 observations: 185 female and 189 male participants.
 - Fisher exact test for categorical association.
 - Gaussian kernel density estimation.
 - Nadaraya-Watson smoothing.
+
+## Key results
+
+- Median sleep duration was 7.2 hours; exact sign-test `p = 0.0011`.
+- Stress differed between participants with and without a diagnosed sleep disorder (`p = 0.0025`), with a Hodges-Lehmann shift of +1 stress point.
+- Sleep duration differed across the three disorder groups (Kruskal-Wallis `H = 248.39`, `p < 0.001`).
+- High stress was associated with sleep-disorder status (Fisher odds ratio 6.01, `p < 0.001`).
+- Sleep duration and stress had a strong negative rank association (Spearman `ρ = -0.811`).
 
 The results indicate that shorter sleep and diagnosed sleep disorders are associated with higher stress in this observational sample. The project does not interpret these associations as causal effects.
 
@@ -46,7 +54,7 @@ The script regenerates the cleaned analysis table, result files, and figures usi
 
 ## Team attribution
 
-The report is co-authored by Zhuofan Zhan and Haonan Li. The course archive does not contain an agreed task-by-task attribution, so the repository presents the work as a team project rather than assigning every analysis to one author.
+This was a two-person course project. The original report and slides preserve the complete authorship; the repository presents the analysis as collaborative work rather than assigning every result to one person.
 
 ## Data scope
 
