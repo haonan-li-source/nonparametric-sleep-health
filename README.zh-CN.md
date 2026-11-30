@@ -30,6 +30,10 @@
 
 ## 项目材料
 
+- [完整 17 页报告](report/report.pdf)
+- [最终演示文稿](presentation/slides.pptx)
+- [演示文稿预览图](presentation/contact-sheet.png)
+
 ```text
 analysis.py    可复现分析脚本
 figures/       主要图表

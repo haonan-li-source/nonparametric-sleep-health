@@ -30,6 +30,10 @@ The results indicate that shorter sleep and diagnosed sleep disorders are associ
 
 ## Repository guide
 
+- [Full 17-page report](report/report.pdf)
+- [Final presentation](presentation/slides.pptx)
+- [Presentation contact sheet](presentation/contact-sheet.png)
+
 ```text
 analysis.py    reproducible analysis
 figures/       selected exploratory and inferential figures
