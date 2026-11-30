@@ -18,15 +18,21 @@ The analysis contains 374 observations: 185 female and 189 male participants.
 - Gaussian kernel density estimation.
 - Nadaraya-Watson smoothing.
 
+![Nadaraya-Watson smoother for physical activity and stress](figures/nw_activity_stress.png)
+
+The smoother was used as an exploratory description of a potentially nonlinear relationship, not as evidence of a causal or monotonic effect. This distinction matters because the outcome is ordinal and the design is cross-sectional.
+
 ## Key results
 
-- Median sleep duration was 7.2 hours; exact sign-test `p = 0.0011`.
-- Stress differed between participants with and without a diagnosed sleep disorder (`p = 0.0025`), with a Hodges-Lehmann shift of +1 stress point.
-- Sleep duration differed across the three disorder groups (Kruskal-Wallis `H = 248.39`, `p < 0.001`).
-- High stress was associated with sleep-disorder status (Fisher odds ratio 6.01, `p < 0.001`).
-- Sleep duration and stress had a strong negative rank association (Spearman `ρ = -0.811`).
+- **Median sleep duration was 7.2 hours**; exact sign-test `p = 0.0011`.
+- Stress differed between participants with and without a diagnosed sleep disorder (`p = 0.0025`), with a **Hodges-Lehmann shift of +1 stress point**.
+- Sleep duration differed across the three disorder groups (**Kruskal-Wallis `H = 248.39`, `p < 0.001`**).
+- High stress was associated with sleep-disorder status (**Fisher odds ratio 6.01, `p < 0.001`**).
+- Sleep duration and stress had a **strong negative rank association (Spearman `ρ = -0.811`)**.
 
-The results indicate that shorter sleep and diagnosed sleep disorders are associated with higher stress in this observational sample. The project does not interpret these associations as causal effects.
+![Spearman rank correlation matrix](figures/spearman_heatmap.png)
+
+**The results indicate that shorter sleep and diagnosed sleep disorders are associated with higher stress in this observational sample.** The project does not interpret these associations as causal effects.
 
 ## Repository guide
 
@@ -34,14 +40,14 @@ The results indicate that shorter sleep and diagnosed sleep disorders are associ
 - [Final presentation](presentation/slides.pptx)
 - [Presentation contact sheet](presentation/contact-sheet.png)
 
-```text
-analysis.py    reproducible analysis
-figures/       selected exploratory and inferential figures
-results/       JSON and CSV result tables
-report/        17-page project report
-presentation/  final slides and contact sheet
-data/          download and licensing notes
-```
+| Path | Contents |
+|---|---|
+| `analysis.py` | Reproducible analysis that regenerates the cleaned table, statistical results, and figures |
+| `figures/` | Selected exploratory and inferential figures |
+| `results/` | Machine-readable JSON and CSV result tables |
+| `report/` | Full 17-page project report |
+| `presentation/` | Final slides and presentation contact sheet |
+| `data/` | Download, filename, and licensing notes; the third-party source file is not redistributed |
 
 ## Reproduce the analysis
 
