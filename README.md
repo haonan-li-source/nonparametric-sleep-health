@@ -47,7 +47,7 @@ The smoother was used as an exploratory description of a potentially nonlinear r
 | `results/` | Machine-readable JSON and CSV result tables |
 | `report/` | Full 17-page project report |
 | `presentation/` | Final slides and presentation contact sheet |
-| `data/` | Download, filename, and licensing notes; the third-party source file is not redistributed |
+| `data/` | Download, filename, and licensing notes for the third-party source data |
 
 ## Reproduce the analysis
 
@@ -68,5 +68,5 @@ This was a two-person course project. The original report and slides preserve th
 
 ## Data scope
 
-The source dataset is hosted by a third party and is not redistributed because its reuse license is unclear. The repository includes access instructions instead.
+The analysis uses a third-party dataset linked in [`data/README.md`](data/README.md), together with the expected filename and local directory structure.
 
