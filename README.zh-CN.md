@@ -2,6 +2,8 @@
 
 # 睡眠、压力与生活方式的非参数分析
 
+[阅读英文原始报告](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/sleep-health-course-report.pdf)
+
 该两人课程项目使用分布无关方法分析睡眠时长、压力、身体活动、睡眠障碍及相关生活方式变量。项目结合正式检验、效应估计、校正后的事后比较、秩相关、核密度估计和非参数平滑。
 
 ![不同睡眠障碍状态下的压力水平](figures/stress_by_disorder.png)
@@ -36,7 +38,6 @@
 
 ## 项目材料
 
-- [完整 17 页报告](report/report.pdf)
 - [最终演示文稿](presentation/slides.pptx)
 - [演示文稿预览图](presentation/contact-sheet.png)
 

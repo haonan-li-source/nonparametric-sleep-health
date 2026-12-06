@@ -2,6 +2,8 @@
 
 # Nonparametric Analysis of Sleep, Stress, and Lifestyle
 
+[Read the original course report](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/sleep-health-course-report.pdf)
+
 This two-person course project uses distribution-free methods to examine sleep duration, stress, physical activity, sleep disorders, and related lifestyle measures. It combines formal tests with effect estimates, adjusted post-hoc comparisons, rank correlations, kernel density estimation, and nonparametric smoothing.
 
 ![Stress level by sleep-disorder category](figures/stress_by_disorder.png)
@@ -36,7 +38,6 @@ The smoother was used as an exploratory description of a potentially nonlinear r
 
 ## Repository guide
 
-- [Full 17-page report](report/report.pdf)
 - [Final presentation](presentation/slides.pptx)
 - [Presentation contact sheet](presentation/contact-sheet.png)
 
